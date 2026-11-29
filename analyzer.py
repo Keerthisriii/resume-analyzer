@@ -214,20 +214,37 @@ def advise(resume, rows):
 
 
 # ---------- pipeline ----------
+def redact_contact(text):
+    """Remove emails, phone numbers and profile links before text goes to the LLM."""
+    text = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[email removed]", text)
+    text = re.sub(
+        r"(?<!\d)(?:\+?\d{1,3}[\s-]?)?(?:\d[\s-]?){9}\d(?!\d)",
+        "[phone removed]",
+        text,
+    )
+    text = re.sub(
+        r"(?:https?://)?(?:www\.)?(?:linkedin|github)\.com/\S*",
+        "[link removed]",
+        text,
+    )
+    return text
+
+
 def analyze_resume(resume, job_description, on_step=None):
     step = on_step or (lambda message: None)
+    safe_resume = redact_contact(resume)
 
     step("Agent 1/4: extracting requirements from the job description...")
     requirements = extract_requirements(job_description)
 
     step("Agent 2/4: matching requirements to resume evidence...")
-    rows = match_evidence(resume, requirements)
+    rows = match_evidence(safe_resume, requirements)
 
     step("Agent 3/4: auditing resume format for ATS...")
     checks = audit_format(resume)
 
     step("Agent 4/4: writing recommendations...")
-    advice = advise(resume, rows)
+    advice = advise(safe_resume, rows)
 
     counts = {
         "total": len(rows),
