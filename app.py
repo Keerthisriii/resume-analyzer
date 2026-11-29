@@ -110,9 +110,10 @@ with st.sidebar:
     )
     st.subheader("Privacy")
     st.caption(
-        "Resume text is sent to an external LLM API (Groq) for analysis. "
-        "Nothing is saved by this app. Please use a dummy resume or remove "
-        "your phone number and address before uploading."
+        "Emails, phone numbers and profile links are removed before the "
+        "text is sent to an external LLM API (Groq). Your name, education "
+        "and project details are still sent. Nothing is saved by this app. "
+        "For the safest demo, use a dummy resume."
     )
     st.subheader("Limitations")
     st.caption(
