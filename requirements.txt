@@ -1,4 +1,5 @@
-   pypdf
-   groq
-   python-dotenv
-   streamlit
+pypdf
+groq
+python-dotenv
+streamlit
+pandas

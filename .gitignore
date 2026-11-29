@@ -3,3 +3,4 @@ venv/
 sample_resume.pdf
 __pycache__/
 desktop.ini
+.streamlit/secrets.toml
